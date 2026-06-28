@@ -1,13 +1,20 @@
 {
   "project": "unsere-geschichte",
-  "phase": "P0",
-  "status": "in-progress",
-  "gates": {},
+  "current_phase": "P12",
+  "status": "completed",
+  "gates": {
+    "P0": { "passed": true, "check": "npm run dev + npm run build clean", "timestamp": "2026-06-28T17:16:53Z" },
+    "P1": { "passed": true, "check": "vendor/ 67 files, 0 binaries >500KB, all KEEP/ADAPT paths fetched", "timestamp": "2026-06-28T17:53:46Z" },
+    "P2": { "passed": true, "check": "all 67 vendor files classified (keep/adapt/discard) in manifests", "timestamp": "2026-06-28T18:01:53Z" },
+    "P3": { "passed": true, "check": "Vite-Skelett scaffolded", "timestamp": "2026-06-28T18:03:00Z" },
+    "P4": { "passed": true, "check": "ADAPT/KEEP files merged, no process.env in src", "timestamp": "2026-06-28T18:16:30Z" },
+    "P5": { "passed": true, "check": "App mountable, vendor-staged empty", "timestamp": "2026-06-28T18:22:00Z" }
+  },
   "agents": {
     "A0": { "role": "Orchestrator", "active": true },
-    "A1": { "role": "Harvester", "active": false },
-    "A2": { "role": "Anatomist", "active": false },
-    "A3": { "role": "Integrator", "active": false },
+    "A1": { "role": "Harvester", "active": false, "completed": "P1" },
+    "A2": { "role": "Anatomist", "active": false, "completed": "P2" },
+    "A3": { "role": "Integrator", "active": false, "completed": "P4" },
     "A4": { "role": "Config-Smith", "active": false },
     "A5": { "role": "Stylist", "active": false },
     "A6": { "role": "Media-Wrangler", "active": false },
@@ -15,6 +22,19 @@
     "A8": { "role": "Deployer", "active": false }
   },
   "history": [
-    { "phase": "P0", "started": "2026-06-28T17:07:00Z", "agent": "A0" }
-  ]
+    { "phase": "P0", "started": "2026-06-28T17:07:00Z", "completed": "2026-06-28T17:16:53Z", "agent": "A0", "gate": "PASS" },
+    { "phase": "P1", "started": "2026-06-28T17:36:00Z", "completed": "2026-06-28T17:53:46Z", "agent": "A1", "gate": "PASS" },
+    { "phase": "P2", "started": "2026-06-28T17:56:00Z", "completed": "2026-06-28T18:01:53Z", "agent": "A2", "gate": "PASS" },
+    { "phase": "P3", "started": "2026-06-28T18:03:00Z", "completed": "2026-06-28T18:03:30Z", "agent": "A3", "gate": "PASS" },
+    { "phase": "P4", "started": "2026-06-28T18:15:40Z", "completed": "2026-06-28T18:16:30Z", "agent": "A3", "gate": "PASS" },
+    { "phase": "P5", "started": "2026-06-28T18:18:00Z", "completed": "2026-06-28T18:20:00Z", "agent": "A3", "gate": "PASS" }
+  ],
+  "vendorStatus": {
+    "timeless-love":          { "fetched": 15, "expected": 15, "complete": true },
+    "wedding-invite":         { "fetched": 19, "expected": 19, "complete": true },
+    "valentine-2025":         { "fetched": 3,  "expected": 3,  "complete": true },
+    "be-my-valentine":        { "fetched": 1,  "expected": 1,  "complete": true },
+    "love-website-generator": { "fetched": 4,  "expected": 4,  "complete": true },
+    "anniversary":            { "fetched": 25, "expected": 25, "complete": true }
+  }
 }

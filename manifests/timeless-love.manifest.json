@@ -2,22 +2,113 @@
   "repo": "jmcmomic/timeless-love-anniversary-app",
   "ref": "main",
   "role": "Basis-Skelett + Hooks",
+  "analysisDate": "2026-06-28",
+  "vendoredFiles": 15,
+  "manifestEntries": 16,
   "files": [
-    { "path": "package.json", "action": "adapt", "target": "package.json", "note": "Deps mergen; vercel raus, netlify rein" },
-    { "path": "vite.config.js", "action": "keep", "target": "vite.config.js" },
-    { "path": "index.html", "action": "adapt", "target": "index.html", "note": "Titel/Meta -> content.config" },
-    { "path": "tailwind.config.js", "action": "adapt", "target": "tailwind.config.js", "note": "Loveflix-Tokens ergaenzen" },
-    { "path": "postcss.config.js", "action": "keep", "target": "postcss.config.js" },
-    { "path": "src/main.jsx", "action": "keep", "target": "src/main.jsx" },
-    { "path": "src/App.jsx", "action": "adapt", "target": "src/App.jsx", "note": "Routing auf Sektionen umstellen" },
-    { "path": "src/App.css", "action": "discard", "target": null },
-    { "path": "src/index.css", "action": "adapt", "target": "src/index.css", "note": "Resets behalten, Tokens aus theme/tokens.ts" },
-    { "path": "src/hooks/useAudio.js", "action": "keep", "target": "src/hooks/useAudio.js" },
-    { "path": "src/hooks/useTypewriter.js", "action": "keep", "target": "src/hooks/useTypewriter.js" },
-    { "path": "src/lib/share.js", "action": "keep", "target": "src/lib/share.js" },
-    { "path": "src/lib/storage.js", "action": "keep", "target": "src/lib/storage.js" },
-    { "path": "src/data/defaultConfig.js", "action": "adapt", "target": "src/content.config.ts", "note": "Schema-Seed -> in Unified-Config schmelzen" },
-    { "path": "src/pages/Anniversary.jsx", "action": "adapt", "target": "src/sections/*", "note": "in Hero/Reise/Loveflix/JaMoment/Momente/Brief/Fortsetzung zerlegen" },
-    { "path": "src/pages/Creator.jsx", "action": "adapt", "target": "src/routes/Studio.jsx", "note": "optionaler Admin-Config-Builder hinter Flag" }
+    {
+      "path": "package.json",
+      "action": "adapt",
+      "target": "package.json",
+      "note": "Deps mergen; vercel raus, netlify rein",
+      "contentAnalysis": "Vite 7.3 + React 19.2 + react-router-dom 7.2 + framer-motion 12.5 + lucide-react. DevDeps: Tailwind 3.4, PostCSS, autoprefixer, ESLint 9. Name='anniversary-sp'. No deploy scripts — add netlify build."
+    },
+    {
+      "path": "vite.config.js",
+      "action": "keep",
+      "target": "vite.config.js",
+      "contentAnalysis": "Minimal: defineConfig with @vitejs/plugin-react. No custom aliases or env config. Clean KEEP — extend with path aliases later."
+    },
+    {
+      "path": "index.html",
+      "action": "adapt",
+      "target": "index.html",
+      "note": "Titel/Meta -> content.config",
+      "contentAnalysis": "Standard Vite entry. Title='Timeless Love', meta description set, favicon.svg ref, mounts /src/main.jsx. Adapt: title/meta from content.config, add OG tags."
+    },
+    {
+      "path": "tailwind.config.js",
+      "action": "adapt",
+      "target": "tailwind.config.js",
+      "note": "Loveflix-Tokens ergaenzen",
+      "contentAnalysis": "Rich custom theme: fonts (Cormorant Garamond/Quicksand/Dancing Script), colors (rosewater/blush/lavender/aurora/peach/midnight/stardust/pearl), boxShadow (glow/glass), backgroundImage (aurora-soft/moon-haze/paper), keyframes (floaty/drift/twinkle/shimmer), safelist for gradient classes. Normalize to Loveflix token set, keep animation keyframes."
+    },
+    {
+      "path": "postcss.config.js",
+      "action": "keep",
+      "target": "postcss.config.js",
+      "contentAnalysis": "Standard PostCSS: tailwindcss + autoprefixer plugins. No changes needed."
+    },
+    {
+      "path": "src/main.jsx",
+      "action": "keep",
+      "target": "src/main.jsx",
+      "contentAnalysis": "React 19 StrictMode + BrowserRouter + App mount to #root. Imports index.css. Clean entry — may remove BrowserRouter if switching to section-based SPA."
+    },
+    {
+      "path": "src/App.jsx",
+      "action": "adapt",
+      "target": "src/App.jsx",
+      "note": "Routing auf Sektionen umstellen",
+      "contentAnalysis": "react-router-dom Routes: / -> Creator, /anniversary -> Anniversary, * -> redirect /. Uses bg-aurora-soft + text-slate-900 base classes. Adapt: replace routing with single-page section layout, remove Creator route (goes behind flag)."
+    },
+    {
+      "path": "src/App.css",
+      "action": "discard",
+      "target": null,
+      "contentAnalysis": "NOT FETCHED — correctly discarded. All styles handled via tailwind.config.js + index.css."
+    },
+    {
+      "path": "src/index.css",
+      "action": "adapt",
+      "target": "src/index.css",
+      "note": "Resets behalten, Tokens aus theme/tokens.ts",
+      "contentAnalysis": "Google Fonts import (Cormorant Garamond + Dancing Script + Quicksand). Tailwind directives (@tailwind base/components/utilities). CSS resets (box-sizing, body margin/font). Utility classes: .glass (white glassmorphism), .glass-dark (dark glassmorphism), .text-glow, .shimmer-bg, .scroll-snap-y, .typewriter (blinking cursor), .heart-pop. Keep resets + utilities, normalize fonts/colors to Loveflix tokens."
+    },
+    {
+      "path": "src/hooks/useAudio.js",
+      "action": "keep",
+      "target": "src/hooks/useAudio.js",
+      "contentAnalysis": "Custom React hook: creates Audio element, manages play/pause with volume fade-in/fade-out (fadeTo helper, 20-step linear interpolation). Exports: isReady, isPlaying, volume, play, pause, updateVolume. Loop enabled, preload=auto. Clean, self-contained — excellent KEEP candidate. Supports Cloudinary audio URLs out of the box."
+    },
+    {
+      "path": "src/hooks/useTypewriter.js",
+      "action": "keep",
+      "target": "src/hooks/useTypewriter.js",
+      "contentAnalysis": "Simple typewriter effect hook: reveals text character-by-character at configurable speed (default 30ms). Params: text, speed, enabled. Returns displayed string. Uses setInterval + cleanup. Clean, no deps — excellent KEEP candidate."
+    },
+    {
+      "path": "src/lib/share.js",
+      "action": "keep",
+      "target": "src/lib/share.js",
+      "contentAnalysis": "URL-safe Base64 encode/decode for config sharing: encodeConfig (JSON -> base64url) and decodeConfig (base64url -> JSON). Handles padding, +/- substitution. Used by Creator for share links. Clean utility, keep as-is."
+    },
+    {
+      "path": "src/lib/storage.js",
+      "action": "keep",
+      "target": "src/lib/storage.js",
+      "contentAnalysis": "localStorage wrapper: loadConfig, saveConfig, clearConfig. Key='anniversary-config-v1'. JSON serialize/deserialize with error handling. Clean utility — may rename key for Loveflix branding."
+    },
+    {
+      "path": "src/data/defaultConfig.js",
+      "action": "adapt",
+      "target": "src/content.config.ts",
+      "note": "Schema-Seed -> in Unified-Config schmelzen",
+      "contentAnalysis": "Config schema keys: creatorName (string), partnerName (string), anniversaryDate (ISO date string), shortLetter (string), longLetter (string with \\n), letterMode ('short'|'long'), timeline (Array<{title, date, emoji, description}>), photos (Array<{src, caption}>), promises (string[]), futureCards (Array<{title, icon, description}>), theme ({palette: 'rose'|'lavender'|'peach', mode: 'light', intensity: 'cinematic'}), surprise ({type: 'confetti', unlock: 'scroll'|'time'|'click', clickCount: number, delaySeconds: number, password: string}), music ({source: string url, volume: number 0-1}). This is the primary schema seed for the unified content.config.ts."
+    },
+    {
+      "path": "src/pages/Anniversary.jsx",
+      "action": "adapt",
+      "target": "src/sections/*",
+      "note": "in Hero/Reise/Loveflix/JaMoment/Momente/Brief/Fortsetzung zerlegen",
+      "contentAnalysis": "519-line monolithic page component. Sections identified: (1) GIFT GATE — fullscreen modal with Gift icon + 'Open Gift' button, starts experience + audio; (2) HERO — creatorName & partnerName, subtitle, live time-together counter (days/hours/minutes via useTimeTogether hook), floating petal particles; (3) AUDIO CONTROLS — fixed bottom-right play/pause + volume slider; (4) LOVE TIMELINE — config.timeline grid cards with emoji/title/date/description, motion hover; (5) LOVE LETTER — typewriter effect (short/long toggle), font-script, paper background; (6) TINY RITUALS — double-click secret whisper reveal, heart click counter; (7) MEMORY GALLERY — draggable polaroid photo cards with long-press voice note, lazy images; (8) NIGHT SKY PROMISE — dark section, twinkling star field, interactive promise stars; (9) SURPRISE — locked section (scroll/time/click unlock), confetti hearts; (10) OUR FUTURE — futureCards grid with icon/title/description. Dependencies: framer-motion, lucide-react, react-router-dom, useTypewriter, useAudio, defaultConfig, loadConfig, decodeConfig. Internal hook: useTimeTogether (live counter)."
+    },
+    {
+      "path": "src/pages/Creator.jsx",
+      "action": "adapt",
+      "target": "src/routes/Studio.jsx",
+      "note": "optionaler Admin-Config-Builder hinter Flag",
+      "contentAnalysis": "727-line config builder page. Features: Names/date editor, photo manager (upload local + Cloudinary auto-upload), music URL/file upload (also Cloudinary), love letter editor (short+long+mode), timeline CRUD (add/remove/reorder), surprise config (unlock type/delay/clicks), theme palette selector (rose/lavender/peach), share link generator (base64url via share.js), JSON export/import, save draft + preview + reset. Cloudinary integration: cloud name + upload preset stored in localStorage, direct API upload to /v1_1/{cloud}/{type}/upload. Image optimization: client-side canvas resize (max 1600px, JPEG 0.82). Move behind admin/studio flag, adapt Cloudinary to env-based config."
+    }
   ]
 }

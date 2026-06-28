@@ -2,11 +2,27 @@
   "repo": "ravikantmahi/Be-My-Valentine",
   "ref": "main",
   "role": "Fliehender Nein-Button (Sekundaerreferenz)",
-  "portNote": "Nur uebernehmen, falls der Flucht-Algorithmus sauberer ist als valentine-2025. Sonst komplett verwerfen.",
+  "portNote": "valentine-2025 moveButton() ist sauberer/reusabler fuer den Flucht-Kern. Aber be-my-valentine liefert ein wertvolles UX-Pattern: progressives Yes-Button-Wachstum (60→100%) + emotionale Text-Eskalation (5 Stufen mit GIF-Wechsel via smoothUpdate). Dieses Eskalations-Pattern als Ergaenzung zum valentine-2025 Dodge uebernehmen.",
+  "comparison": {
+    "vs": "valentine-2025/script.js → moveButton()",
+    "be-my-valentine-approach": "Kein echtes Dodge — No-Button schrumpft per if-chain (count 2→5): width 30%→20%→10%→display:none. Yes-Button waechst 60%→100%. smoothUpdate() fadet Text+GIF (opacity 0→1, 300ms delay). Hardcoded Selectors, kein Config-Objekt.",
+    "valentine-2025-approach": "Echtes Dodge: moveButton(btn) teleportiert zu random fixed-Position (viewport-bounded). Generische Funktion, config-driven via VALENTINE_CONFIG. Kein progressive escalation.",
+    "winner": "valentine-2025 fuer Dodge-Kern; be-my-valentine fuer Eskalations-UX",
+    "extractForIntegrator": [
+      "Progressive Yes-Button-Wachstum (width 60→70→80→100%)",
+      "Emotionale Text-Eskalation (5 Stufen mit passendem GIF)",
+      "smoothUpdate()-Pattern (opacity-fade mit 300ms delay)"
+    ]
+  },
   "files": [
-    { "path": "js/", "action": "adapt", "target": "src/sections/JaMoment.jsx", "note": "nur Button-Flucht-Funktion als Referenz; kein Voll-Port" },
-    { "path": "index.html", "action": "discard", "target": null },
-    { "path": "css/", "action": "discard", "target": null },
-    { "path": "resources/", "action": "discard", "target": null }
+    {
+      "path": "js/app.js",
+      "action": "adapt",
+      "target": "src/sections/JaMoment.jsx",
+      "note": "NUR das Eskalations-Pattern (Yes-growth + Text-Stufen + smoothUpdate) als Ergaenzung zum valentine-2025 Dodge extrahieren. Den Shrink-statt-Dodge-Algorithmus NICHT uebernehmen — valentine-2025 moveButton() ist besser."
+    },
+    { "path": "index.html", "action": "discard", "target": null, "note": "Struktur irrelevant — valentine-2025 HTML ist Basis" },
+    { "path": "css/", "action": "discard", "target": null, "note": "Wird durch Loveflix-Token-System ersetzt" },
+    { "path": "resources/", "action": "discard", "target": null, "note": "Eigene Capybara-Medien + Cloudinary statt fremder GIFs" }
   ]
 }

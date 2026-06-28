@@ -1,90 +1,81 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800;900&family=Dancing+Script:wght@400;600&display=swap');
 
-/* ============================================================
-   Loveflix / Capybara Design Tokens
-   Quelle: spec/design-tokens.md
-   ============================================================ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  /* Pink (Primär / Romantik) */
-  --color-pink-50: #fde7f0;
-  --color-pink-100: #fbcfe8;
-  --color-pink-400: #f472b6;
-  --color-pink-500: #ec4899;
-  --color-pink-700: #db2777;
-
-  /* Braun (Capybara / Wärme) */
-  --color-brown-300: #c19a78;
-  --color-brown-500: #b08968;
-  --color-brown-700: #9c6b46;
-  --color-brown-muzzle: #e6ccb2;
-  --color-amber-glow: #d99a5b;
-
-  /* Creme / Flächen */
-  --color-cream-bg: #f3e4d6;
-  --color-cream-paper: #fffaf4;
-  --color-blush-bg: #fff5f8;
-
-  /* Lilac (Tertiär) */
-  --color-lilac-400: #a78bfa;
-
-  /* Text */
-  --color-text-ink: #9d174d;
-  --color-text-body: #6e4655;
-  --color-text-muted: #8a6457;
-  --color-text-soft: #a07a6a;
-
-  /* Fonts */
-  --font-display: "Outfit", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-mono: ui-monospace, monospace;
-
-  /* Radii */
-  --radius-card: 20px;
-  --radius-button: 15px;
-  --radius-pill: 999px;
-
-  /* Shadows */
-  --shadow-warm: 0 12px 30px rgba(176, 137, 104, 0.14);
+:root {
+  color-scheme: light;
 }
 
-/* ============================================================
-   Base Resets & Global Styles
-   ============================================================ */
-
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
-  font-family: var(--font-body);
-  color: var(--color-text-body);
-  background: var(--color-blush-bg);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: #fff5f8;
+  color: #6e4655;
+  min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  color: var(--color-text-ink);
-  line-height: 1.2;
+#root {
+  min-height: 100vh;
 }
 
-/* Respect reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+.glass {
+  background: rgba(253, 227, 240, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 30px rgba(176,137,104,0.14);
+  backdrop-filter: blur(24px);
+}
+
+.glass-dark {
+  background: rgba(12, 16, 32, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(8, 10, 20, 0.45);
+  backdrop-filter: blur(20px);
+}
+
+.text-glow {
+  text-shadow: 0 0 30px rgba(255, 214, 232, 0.65);
+}
+
+.shimmer-bg {
+  background-size: 200% 200%;
+  animation: shimmer 10s ease infinite;
+}
+
+.scroll-snap-y {
+  scroll-snap-type: y mandatory;
+}
+
+.scroll-snap-y > section {
+  scroll-snap-align: start;
+}
+
+.typewriter {
+  border-right: 2px solid rgba(108, 92, 231, 0.6);
+  white-space: pre-wrap;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.heart-pop {
+  animation: heart-pop 1.2s ease-in-out infinite;
+}
+
+@keyframes heart-pop {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
   }
 }

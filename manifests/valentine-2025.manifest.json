@@ -2,12 +2,31 @@
   "repo": "End2EndAI/valentine-website-2025",
   "ref": "main",
   "role": "Interaktionen + Cloudinary",
+  "analysisDate": "2026-06-28",
+  "vendoredFiles": 3,
+  "manifestEntries": 3,
   "portNote": "Vanilla JS -> React. Logik extrahieren, Markup neu im Loveflix-Stil bauen.",
   "files": [
-    { "path": "script.js", "action": "adapt", "target": "src/sections/JaMoment.jsx + src/components/LoveMeter.jsx", "note": "fliehender Nein-Button, Konfetti (canvas-confetti), Love-Meter; Logik portieren" },
-    { "path": "config.js", "action": "adapt", "target": "src/content.config.ts", "note": "questions/celebration/music/colors -> Unified-Config; music.musicUrl (Cloudinary) als Default-Audio" },
-    { "path": "theme.js", "action": "adapt", "target": "src/theme/tokens.ts", "note": "nur als Referenz; finale Tokens = Loveflix" },
-    { "path": "index.html", "action": "discard", "target": null },
-    { "path": "styles.css", "action": "discard", "target": null }
+    {
+      "path": "script.js",
+      "action": "adapt",
+      "target": "src/sections/JaMoment.jsx + src/components/LoveMeter.jsx",
+      "note": "Dodge-button algorithm: moveButton(btn) sets fixed random position; Confetti/Heart logic: createHeartExplosion() spawns 50 heart emojis; Love meter: range input extends beyond 100% with extreme/high/normal threshold messages.",
+      "contentAnalysis": "Dodge button moves 'No' away. Love meter triggers messages at 100/1000/5000 thresholds. Heart explosion creates 50 elements from config."
+    },
+    {
+      "path": "config.js",
+      "action": "adapt",
+      "target": "src/content.config.ts",
+      "note": "CONFIG schema: questions (3 steps texts), celebration (title, message, emojis), music (enabled, autoplay, Cloudinary musicUrl, volume), colors (hex values).",
+      "contentAnalysis": "Schema keys: valentineName, pageTitle, floatingEmojis, questions, loveMessages, celebration, colors, animations, music."
+    },
+    {
+      "path": "theme.js",
+      "action": "adapt",
+      "target": "src/theme/tokens.ts",
+      "note": "Reads CONFIG.colors and CONFIG.animations to set CSS custom properties (--background-color-1, --float-duration, etc.) on the root element.",
+      "contentAnalysis": "Maps config values directly to CSS root variables for theming."
+    }
   ]
 }

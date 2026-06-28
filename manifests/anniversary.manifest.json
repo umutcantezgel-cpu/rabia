@@ -2,14 +2,161 @@
   "repo": "Deep-005/Anniversary",
   "ref": "main",
   "role": "Future-Dreams-Konzept (serverless neu)",
-  "portNote": "Django NICHT uebernehmen. Nur Feature-Konzept + Datenmodell extrahieren und serverless neu bauen.",
+  "portNote": "Django NICHT uebernehmen. Nur Feature-Konzept + Datenmodell extrahieren und serverless neu bauen. Re-implement als useDreams hook auf localStorage (default), optional Supabase.",
   "files": [
-    { "path": "README.md", "action": "keep", "target": "manifests/anniversary.notes.md", "note": "Feature-Beschreibung Future Dreams / Bucket List" },
-    { "path": "app/", "action": "adapt", "target": "src/hooks/useDreams.js", "note": "Datenmodell der Dreams ableiten -> localStorage; opt. Supabase-Tabelle dreams" },
-    { "path": "anniversary/", "action": "discard", "target": null, "note": "Django-Settings/URLs" },
-    { "path": "db.sqlite3", "action": "discard", "target": null },
-    { "path": "manage.py", "action": "discard", "target": null },
-    { "path": "requirements.txt", "action": "discard", "target": null },
-    { "path": "Procfile", "action": "discard", "target": null }
+    {
+      "path": "README.md",
+      "action": "keep",
+      "target": "manifests/anniversary.notes.md",
+      "note": "Feature-Beschreibung: Future Dreams, Bucket List, Love Letter, Memory Gallery, Timeline. Konzept-Referenz."
+    },
+
+    {
+      "path": "app/models.py",
+      "action": "adapt",
+      "target": "src/hooks/useDreams.ts",
+      "note": "Leeres Django-Model (nur Boilerplate-Import). Dream-Datenmodell muss aus home.html (promise-section/vows) abgeleitet werden → TypeScript interface Dream { id, title, description, icon, completed, createdAt }."
+    },
+    {
+      "path": "app/views.py",
+      "action": "discard",
+      "target": null,
+      "note": "Django render()-Aufrufe, 4 triviale View-Funktionen. React-Router ersetzt das komplett."
+    },
+    {
+      "path": "app/urls.py",
+      "action": "discard",
+      "target": null,
+      "note": "Django URL-Conf (home, story, gallery, blessings). React-Router uebernimmt."
+    },
+    {
+      "path": "app/admin.py",
+      "action": "discard",
+      "target": null,
+      "note": "Django-Admin Boilerplate, leer."
+    },
+    {
+      "path": "app/apps.py",
+      "action": "discard",
+      "target": null,
+      "note": "Django AppConfig Boilerplate."
+    },
+    {
+      "path": "app/tests.py",
+      "action": "discard",
+      "target": null,
+      "note": "Django TestCase Boilerplate, leer."
+    },
+
+    {
+      "path": "app/templates/home.html",
+      "action": "adapt",
+      "target": "src/sections/Fortsetzung.tsx",
+      "note": "KERN-DATEI. Enthaelt: (1) Hero mit Video-Background + Countdown, (2) Couple-Story mit Milestones, (3) Memories-Cards mit Video-Hover, (4) Special-Moments Grid, (5) Journey-Carousel (3 Slides), (6) Love-Gallery Grid, (7) Promise-Section mit Vows (Future Dreams Konzept: 'To Grow Together', 'To Adventure Together', 'To Build Together'). Promise/Vows → Fortsetzung-Section. Carousel → useCarousel hook."
+    },
+    {
+      "path": "app/templates/story.html",
+      "action": "adapt",
+      "target": "src/sections/Reise.tsx",
+      "note": "Timeline mit 5 Items (First Hello, First Anniversary, Proposal, Wedding, Present Day) + Memories-Grid (6 Cards) + Love-Quote + Forever-Section. Timeline-Konzept → Reise section. IntersectionObserver + Parallax-Effekt portieren."
+    },
+    {
+      "path": "app/templates/gallery.html",
+      "action": "adapt",
+      "target": "src/sections/Momente.tsx",
+      "note": "3-teilig: (1) Memories-Grid mit Overlay-Infos, (2) Love-Story-Carousel mit 5 Slides + prev/next + Indicators, (3) Anniversary-Gallery mit Videos + Images + Captions. Carousel + Gallery-Interaktion → Momente section."
+    },
+    {
+      "path": "app/templates/blessings.html",
+      "action": "adapt",
+      "target": "src/sections/Gaestebuch.tsx",
+      "note": "Page-Flip Buch-UI: 3 Paper-Elemente mit Front/Back, Cover + Familien-Nachrichten (Mother, Father, Son, Friends) + Closing-Page. Konzept eines interaktiven Gaestebuchs mit Swipe/Click-Navigation. Optional fuer Loveflix."
+    },
+    {
+      "path": "app/templates/base.html",
+      "action": "discard",
+      "target": null,
+      "note": "Django base template mit Bootstrap/Font-Awesome CDN + header/footer includes. React App-Shell ersetzt das."
+    },
+    {
+      "path": "app/templates/header.html",
+      "action": "discard",
+      "target": null,
+      "note": "Django nav mit {% url %} tags, mobile hamburger, audio button. React-Navbar ersetzt das."
+    },
+    {
+      "path": "app/templates/footer.html",
+      "action": "discard",
+      "target": null,
+      "note": "Django footer mit scroll-to-top. React-Footer ersetzt das."
+    },
+
+    {
+      "path": "app/static/css/home.css",
+      "action": "discard",
+      "target": null,
+      "note": "16.7 KB. Design kommt aus Loveflix/Capybara design-tokens.md. Keine Fremd-CSS uebernehmen."
+    },
+    {
+      "path": "app/static/css/story.css",
+      "action": "discard",
+      "target": null,
+      "note": "6.4 KB. Timeline-Styling. Loveflix-Tokens definieren eigene Timeline-Aesthetik."
+    },
+    {
+      "path": "app/static/css/gallery.css",
+      "action": "discard",
+      "target": null,
+      "note": "15.7 KB. Gallery-Grid + Carousel-Styling. Loveflix-Tokens + Capybara-System."
+    },
+    {
+      "path": "app/static/css/blessings.css",
+      "action": "discard",
+      "target": null,
+      "note": "9.7 KB. Page-Flip Buch-Styling (3D transforms, paper texture). Loveflix-Tokens."
+    },
+    {
+      "path": "app/static/css/header.css",
+      "action": "discard",
+      "target": null,
+      "note": "3.6 KB. Nav-Bar Styling. React-Navbar bekommt eigene Loveflix-Tokens."
+    },
+    {
+      "path": "app/static/css/footer.css",
+      "action": "discard",
+      "target": null,
+      "note": "725 B. Footer-Styling. React-Footer + Loveflix-Tokens."
+    },
+
+    {
+      "path": "app/static/js/home.js",
+      "action": "adapt",
+      "target": "src/hooks/useCarousel.ts",
+      "note": "3 Features: (1) Carousel mit auto-advance 3s + dot-navigation + keyboard, (2) Scroll-based nav color change (transparent→white at 3%), (3) Video play-on-hover fuer memory cards. Carousel → useCarousel hook. Scroll-nav → React-Hook. Video-hover → React onMouseEnter/Leave."
+    },
+    {
+      "path": "app/static/js/story.js",
+      "action": "adapt",
+      "target": "src/hooks/useScrollReveal.ts",
+      "note": "IntersectionObserver fuer timeline-items (.visible class), smooth-scroll indicator click, parallax hero translateY(scrolled*0.5). Alles portierbar als React-Hooks: useScrollReveal + useParallax."
+    },
+    {
+      "path": "app/static/js/gallery.js",
+      "action": "adapt",
+      "target": "src/hooks/useCarousel.ts",
+      "note": "Carousel: translateX-basiert, auto-slide 5s, pause on hover, keyboard nav, indicators. Plus IntersectionObserver fuer staggered gallery-item reveal. Merge mit home.js Carousel in gemeinsamen useCarousel hook."
+    },
+    {
+      "path": "app/static/js/blessings.js",
+      "action": "adapt",
+      "target": "src/components/PageFlipBook.tsx",
+      "note": "Page-Flip State-Machine: 3 papers, z-index management, openBook/closeBook transforms, touch swipe (50px threshold), desktop click (20% edges), keyboard arrows/PageUp/PageDown. Komplexeste Interaktion — als React-Komponente mit usePageFlip hook portieren."
+    },
+    {
+      "path": "app/static/js/header.js",
+      "action": "discard",
+      "target": null,
+      "note": "Django nav toggle (openNav/closeNav), audio element mit hardcoded path. React-Navbar ersetzt das. Audio-Konzept ggf. separat in src/hooks/useAudio.ts."
+    }
   ]
 }

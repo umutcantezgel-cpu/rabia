@@ -2,16 +2,38 @@
   "repo": "Himanshuyadav23/love-website-generator",
   "ref": "main",
   "role": "Config-Pattern + Kuss-Zaehler",
+  "analysisDate": "2026-06-28",
+  "vendoredFiles": 4,
+  "manifestEntries": 4,
   "portNote": "Vanilla -> React-Hook. Config-Keys in Unified-Config mappen.",
   "files": [
-    { "path": "config.js", "action": "adapt", "target": "src/content.config.ts", "note": "messages/memories/kissMessages/characterMessages -> Unified-Config" },
-    { "path": "main.js", "action": "adapt", "target": "src/hooks/useKissCounter.js", "note": "Kuss-Zaehler + Character-Interaktionen als Hook" },
-    { "path": "script.js", "action": "adapt", "target": "src/hooks/useKissCounter.js", "note": "Dedup gegen main.js" },
-    { "path": "counter.js", "action": "adapt", "target": "src/hooks/useKissCounter.js" },
-    { "path": "bubu.svg", "action": "discard", "target": null, "note": "ersetzt durch Capybara-SVG" },
-    { "path": "dudu.svg", "action": "discard", "target": null, "note": "ersetzt durch Capybara-SVG" },
-    { "path": "style.css", "action": "discard", "target": null },
-    { "path": "styles.css", "action": "discard", "target": null },
-    { "path": "index.html", "action": "discard", "target": null }
+    {
+      "path": "config.js",
+      "action": "adapt",
+      "target": "src/content.config.ts",
+      "note": "CONFIG keys: messages (subtitle, loveNote), memories (lateNight, firstMeeting, care), kissMessages (threshold messages at 10/50/100), characterMessages (partner/you click texts).",
+      "contentAnalysis": "Defines copy for the site including interactions for character clicks and memory popup toasts."
+    },
+    {
+      "path": "main.js",
+      "action": "adapt",
+      "target": "src/sections/JaMoment.jsx + src/hooks/useConfetti.js",
+      "note": "Moving No button: mouseover sets random position within bounds; Confetti: spawns 100 colored divs with falling animation; Balloon pop: 10 balloons created, popping 5 progresses game.",
+      "contentAnalysis": "Handles multi-page navigation (landing to final). Moving button triggers on hover. Balloon pop game blocks progression until 5 balloons are clicked."
+    },
+    {
+      "path": "script.js",
+      "action": "adapt",
+      "target": "src/hooks/useKissCounter.js + src/hooks/useFloatingHearts.js",
+      "note": "Kiss counter: increments on click, shows special overlays at 10/50/100; Character interactions: trigger heart/sparkle bursts; Floating hearts: periodic generation of random emojis.",
+      "contentAnalysis": "Applies config to DOM. Kiss button adds to counter and checks thresholds. Memory cards trigger specific particle effects (stars, sparkles, rain) and toasts."
+    },
+    {
+      "path": "counter.js",
+      "action": "discard",
+      "target": null,
+      "note": "Vite boilerplate setupCounter function. Irrelevant for project.",
+      "contentAnalysis": "Verified as default Vite counter.js. Discarding."
+    }
   ]
 }
