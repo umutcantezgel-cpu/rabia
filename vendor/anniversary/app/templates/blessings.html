@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}HH - Guest Book{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/blessings.css' %}">
+{% endblock %}
+
+{% block main %}
+<main>
+    <div class="page-title">
+        <h1>Our Love Story</h1>
+        <p>Messages from those who cherish and celebrate your journey together</p>
+    </div>
+
+    <section class="guest-book">
+        <!-- Mobile swipe instruction -->
+        <div class="mobile-swipe-hint">
+            <i class="fas fa-hand-point-up"></i>
+            <span>Swipe to turn pages</span>
+        </div>
+
+        <div class="book-container">
+            <!-- Previous Button (Desktop) -->
+            <button id="prev-btn" class="page-turner desktop-btn">
+                <i class="fas fa-arrow-circle-left"></i>
+            </button>
+
+            <!-- Book -->
+            <div id="book" class="book">
+                <!-- Paper 1 - Cover -->
+                <div id="p1" class="paper">
+                    <div class="front">
+                        <div id="f1" class="front-content cover-page">
+                            <div class="cover-title">Our Anniversary</div>
+                            <div class="cover-subtitle">Celebrating Your Love Story</div>
+                            <div class="cover-image">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="years-together">5 Years</div>
+                            <p>of Love, Laughter, and Beautiful Memories</p>
+                            <div style="margin-top: 20px;">
+                                <div class="anniversary-badge">
+                                    <i class="fas fa-glass-cheers"></i> Happy Anniversary!
+                                </div>
+                            </div>
+                            <div class="page-counter">Page 1 of 5</div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="b1" class="back-content">
+                            <div class="message-container">
+                                <div class="messages-wrapper">
+                                    <div class="family-message mom-message">
+                                        <div class="message-author">
+                                            <i class="fas fa-female"></i>
+                                            Mother
+                                        </div>
+                                        <div class="message-content">My dearest children, seeing your love blossom over these 5 years has been my greatest joy. Your partnership is built on respect, laughter, and unwavering support. May your bond continue to grow stronger with each passing season. All my love always.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-counter">Page 2 of 5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paper 2 -->
+                <div id="p2" class="paper">
+                    <div class="front">
+                        <div id="f2" class="front-content">
+                            <div class="message-container">
+                                <div class="messages-wrapper">
+                                    <div class="family-message father-message">
+                                        <div class="message-author">
+                                            <i class="fas fa-male"></i>
+                                            Father
+                                        </div>
+                                        <div class="message-content">To the wonderful couple, your journey together reflects true commitment and happiness. The way you support each other's dreams is inspiring. Wishing you endless adventures and a lifetime of shared smiles. So proud of you both.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-counter">Page 3 of 5</div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="b2" class="back-content">
+                            <div class="message-container">
+                                <div class="messages-wrapper">
+                                    <div class="family-message son-message">
+                                        <div class="message-author">
+                                            <i class="fas fa-male"></i>
+                                            Son
+                                        </div>
+                                        <div class="message-content">Mom & Dad, your love is my favorite example. Thank you for showing me what a happy, caring home looks like. Happy 5th Anniversary! Can't wait for all our future family adventures. Love you both so much!</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-counter">Page 4 of 5</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paper 3 - Closing -->
+                <div id="p3" class="paper">
+                    <div class="front">
+                        <div id="f3" class="front-content">
+                            <div class="message-container">
+                                <div class="messages-wrapper">
+                                    <div class="family-message friends-message">
+                                        <div class="message-author">
+                                            <i class="fas fa-user-friends"></i>
+                                            Friends
+                                        </div>
+                                        <div class="message-content">Happy Anniversary to our favorite couple! Your love story is one for the books. From all of us, here's to many more years of laughter, great times, and the incredible friendship we all share. Cheers to you both!</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-counter">Page 5 of 5</div>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="b3" class="back-content cover-page">
+                            <div class="cover-title">Always & Forever</div>
+                            <div class="cover-subtitle">Your Love Story Continues...</div>
+                            <div class="cover-image">
+                                <i class="fas fa-heart"></i>
+                                <i class="fas fa-heart"></i>
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="message-content" style="margin: 15px 0; font-size: 0.95rem;">
+                                May your love continue to be a beautiful journey filled with shared dreams, laughter, and a bond that grows stronger with each season.
+                            </div>
+                            <div class="anniversary-badge">
+                                <i class="fas fa-infinity"></i> Forever Yours
+                            </div>
+                            <div style="margin-top: 20px; font-style: italic; color: #666; font-size: 0.9rem;">
+                                With all our love,<br>
+                                Your Family & Friends
+                            </div>
+                            <div class="page-counter">Page 5 of 5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button (Desktop) -->
+            <button id="next-btn" class="page-turner desktop-btn">
+                <i class="fas fa-arrow-circle-right"></i>
+            </button>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/blessings.js' %}"></script>
+{% endblock %}
