@@ -1,0 +1,15 @@
+{
+  "repo": "Deep-005/Anniversary",
+  "ref": "main",
+  "role": "Future-Dreams-Konzept (serverless neu)",
+  "portNote": "Django NICHT uebernehmen. Nur Feature-Konzept + Datenmodell extrahieren und serverless neu bauen.",
+  "files": [
+    { "path": "README.md", "action": "keep", "target": "manifests/anniversary.notes.md", "note": "Feature-Beschreibung Future Dreams / Bucket List" },
+    { "path": "app/", "action": "adapt", "target": "src/hooks/useDreams.js", "note": "Datenmodell der Dreams ableiten -> localStorage; opt. Supabase-Tabelle dreams" },
+    { "path": "anniversary/", "action": "discard", "target": null, "note": "Django-Settings/URLs" },
+    { "path": "db.sqlite3", "action": "discard", "target": null },
+    { "path": "manage.py", "action": "discard", "target": null },
+    { "path": "requirements.txt", "action": "discard", "target": null },
+    { "path": "Procfile", "action": "discard", "target": null }
+  ]
+}

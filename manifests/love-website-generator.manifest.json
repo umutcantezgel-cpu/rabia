@@ -1,0 +1,17 @@
+{
+  "repo": "Himanshuyadav23/love-website-generator",
+  "ref": "main",
+  "role": "Config-Pattern + Kuss-Zaehler",
+  "portNote": "Vanilla -> React-Hook. Config-Keys in Unified-Config mappen.",
+  "files": [
+    { "path": "config.js", "action": "adapt", "target": "src/content.config.ts", "note": "messages/memories/kissMessages/characterMessages -> Unified-Config" },
+    { "path": "main.js", "action": "adapt", "target": "src/hooks/useKissCounter.js", "note": "Kuss-Zaehler + Character-Interaktionen als Hook" },
+    { "path": "script.js", "action": "adapt", "target": "src/hooks/useKissCounter.js", "note": "Dedup gegen main.js" },
+    { "path": "counter.js", "action": "adapt", "target": "src/hooks/useKissCounter.js" },
+    { "path": "bubu.svg", "action": "discard", "target": null, "note": "ersetzt durch Capybara-SVG" },
+    { "path": "dudu.svg", "action": "discard", "target": null, "note": "ersetzt durch Capybara-SVG" },
+    { "path": "style.css", "action": "discard", "target": null },
+    { "path": "styles.css", "action": "discard", "target": null },
+    { "path": "index.html", "action": "discard", "target": null }
+  ]
+}

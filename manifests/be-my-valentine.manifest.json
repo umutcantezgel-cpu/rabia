@@ -1,0 +1,12 @@
+{
+  "repo": "ravikantmahi/Be-My-Valentine",
+  "ref": "main",
+  "role": "Fliehender Nein-Button (Sekundaerreferenz)",
+  "portNote": "Nur uebernehmen, falls der Flucht-Algorithmus sauberer ist als valentine-2025. Sonst komplett verwerfen.",
+  "files": [
+    { "path": "js/", "action": "adapt", "target": "src/sections/JaMoment.jsx", "note": "nur Button-Flucht-Funktion als Referenz; kein Voll-Port" },
+    { "path": "index.html", "action": "discard", "target": null },
+    { "path": "css/", "action": "discard", "target": null },
+    { "path": "resources/", "action": "discard", "target": null }
+  ]
+}

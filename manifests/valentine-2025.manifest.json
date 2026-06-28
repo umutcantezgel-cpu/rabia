@@ -1,0 +1,13 @@
+{
+  "repo": "End2EndAI/valentine-website-2025",
+  "ref": "main",
+  "role": "Interaktionen + Cloudinary",
+  "portNote": "Vanilla JS -> React. Logik extrahieren, Markup neu im Loveflix-Stil bauen.",
+  "files": [
+    { "path": "script.js", "action": "adapt", "target": "src/sections/JaMoment.jsx + src/components/LoveMeter.jsx", "note": "fliehender Nein-Button, Konfetti (canvas-confetti), Love-Meter; Logik portieren" },
+    { "path": "config.js", "action": "adapt", "target": "src/content.config.ts", "note": "questions/celebration/music/colors -> Unified-Config; music.musicUrl (Cloudinary) als Default-Audio" },
+    { "path": "theme.js", "action": "adapt", "target": "src/theme/tokens.ts", "note": "nur als Referenz; finale Tokens = Loveflix" },
+    { "path": "index.html", "action": "discard", "target": null },
+    { "path": "styles.css", "action": "discard", "target": null }
+  ]
+}

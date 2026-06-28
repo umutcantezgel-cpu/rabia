@@ -1,0 +1,20 @@
+{
+  "project": "unsere-geschichte",
+  "phase": "P0",
+  "status": "in-progress",
+  "gates": {},
+  "agents": {
+    "A0": { "role": "Orchestrator", "active": true },
+    "A1": { "role": "Harvester", "active": false },
+    "A2": { "role": "Anatomist", "active": false },
+    "A3": { "role": "Integrator", "active": false },
+    "A4": { "role": "Config-Smith", "active": false },
+    "A5": { "role": "Stylist", "active": false },
+    "A6": { "role": "Media-Wrangler", "active": false },
+    "A7": { "role": "QA/Verifier", "active": false },
+    "A8": { "role": "Deployer", "active": false }
+  },
+  "history": [
+    { "phase": "P0", "started": "2026-06-28T17:07:00Z", "agent": "A0" }
+  ]
+}

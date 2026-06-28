@@ -1,0 +1,33 @@
+{
+  "repo": "kbichave/wedding-invite",
+  "ref": "main",
+  "role": "Komponenten + Google-Drive-Backend",
+  "portNote": "CRA -> Vite: process.env.X -> import.meta.env.VITE_X; Default-Exports vereinheitlichen.",
+  "files": [
+    { "path": "src/components/OurStory.js", "action": "adapt", "target": "src/sections/Reise.jsx", "note": "mit Scroll-Draw-Timeline aus Design-Spec mergen" },
+    { "path": "src/components/Timeline.js", "action": "adapt", "target": "src/sections/Reise.jsx", "note": "Dedup gegen OurStory + Anniversary" },
+    { "path": "src/components/ui/Timeline.js", "action": "discard", "target": null, "note": "Duplikat" },
+    { "path": "src/components/PhotoGallery.js", "action": "adapt", "target": "src/sections/Momente.jsx", "note": "Cloudinary statt lokale Bilder" },
+    { "path": "src/components/UploadPhotos.js", "action": "adapt", "target": "src/routes/Upload.jsx", "note": "Google-Drive-Upload, hinter Auth/Flag" },
+    { "path": "src/components/Blessings.js", "action": "adapt", "target": "src/sections/Gaestebuch.jsx", "note": "optional" },
+    { "path": "src/components/ui/Countdown.js", "action": "keep", "target": "src/components/Countdown.jsx" },
+    { "path": "src/components/ui/ShareButtons.js", "action": "keep", "target": "src/components/ShareButtons.jsx" },
+    { "path": "src/components/ui/Modal.js", "action": "keep", "target": "src/components/Modal.jsx" },
+    { "path": "src/components/ui/Accordion.js", "action": "keep", "target": "src/components/Accordion.jsx" },
+    { "path": "src/components/ui/Card.js", "action": "keep", "target": "src/components/Card.jsx" },
+    { "path": "backend/", "action": "adapt", "target": "netlify/functions/", "note": "Google-Apps-Script/Drive-Proxy als Netlify-Function" },
+    { "path": "netlify/", "action": "keep", "target": "netlify/" },
+    { "path": ".env.example", "action": "adapt", "target": "spec/env.example", "note": "mit Cloudinary-Vars zusammenfuehren" },
+    { "path": "env.example.txt", "action": "adapt", "target": "spec/env.example" },
+    { "path": "netlify.toml", "action": "adapt", "target": "netlify.toml" },
+    { "path": "tailwind.config.js", "action": "discard", "target": null, "note": "Basis kommt von timeless-love" },
+    { "path": "src/components/Registry.js", "action": "discard", "target": null },
+    { "path": "src/components/Travel.js", "action": "discard", "target": null },
+    { "path": "src/components/WeddingParty.js", "action": "discard", "target": null },
+    { "path": "src/components/RSVPPage.js", "action": "discard", "target": null },
+    { "path": "src/components/FAQ.js", "action": "discard", "target": null },
+    { "path": "src/components/ContactUs.js", "action": "discard", "target": null },
+    { "path": "src/examples/", "action": "discard", "target": null },
+    { "path": "src/images/", "action": "discard", "target": null }
+  ]
+}

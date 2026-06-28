@@ -1,0 +1,23 @@
+{
+  "repo": "jmcmomic/timeless-love-anniversary-app",
+  "ref": "main",
+  "role": "Basis-Skelett + Hooks",
+  "files": [
+    { "path": "package.json", "action": "adapt", "target": "package.json", "note": "Deps mergen; vercel raus, netlify rein" },
+    { "path": "vite.config.js", "action": "keep", "target": "vite.config.js" },
+    { "path": "index.html", "action": "adapt", "target": "index.html", "note": "Titel/Meta -> content.config" },
+    { "path": "tailwind.config.js", "action": "adapt", "target": "tailwind.config.js", "note": "Loveflix-Tokens ergaenzen" },
+    { "path": "postcss.config.js", "action": "keep", "target": "postcss.config.js" },
+    { "path": "src/main.jsx", "action": "keep", "target": "src/main.jsx" },
+    { "path": "src/App.jsx", "action": "adapt", "target": "src/App.jsx", "note": "Routing auf Sektionen umstellen" },
+    { "path": "src/App.css", "action": "discard", "target": null },
+    { "path": "src/index.css", "action": "adapt", "target": "src/index.css", "note": "Resets behalten, Tokens aus theme/tokens.ts" },
+    { "path": "src/hooks/useAudio.js", "action": "keep", "target": "src/hooks/useAudio.js" },
+    { "path": "src/hooks/useTypewriter.js", "action": "keep", "target": "src/hooks/useTypewriter.js" },
+    { "path": "src/lib/share.js", "action": "keep", "target": "src/lib/share.js" },
+    { "path": "src/lib/storage.js", "action": "keep", "target": "src/lib/storage.js" },
+    { "path": "src/data/defaultConfig.js", "action": "adapt", "target": "src/content.config.ts", "note": "Schema-Seed -> in Unified-Config schmelzen" },
+    { "path": "src/pages/Anniversary.jsx", "action": "adapt", "target": "src/sections/*", "note": "in Hero/Reise/Loveflix/JaMoment/Momente/Brief/Fortsetzung zerlegen" },
+    { "path": "src/pages/Creator.jsx", "action": "adapt", "target": "src/routes/Studio.jsx", "note": "optionaler Admin-Config-Builder hinter Flag" }
+  ]
+}
